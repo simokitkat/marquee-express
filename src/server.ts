@@ -53,7 +53,5 @@ const server = createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(
-    `Listening on http://localhost:${PORT} which is the hostname of the IP address of http://127.0.0.1:${PORT}`,
-  );
+  console.log(`Listening on http://localhost:${PORT}`);
 });
