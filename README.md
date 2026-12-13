@@ -20,8 +20,12 @@ The server listens on http://localhost:3000.
 
 ## Endpoints
 
-| Method | Path          | Returns                       |
-| ------ | ------------- | ----------------------------- |
-| GET    | `/health`     | `{ "status": "ok" }`          |
-| GET    | `/events`     | all events                    |
-| GET    | `/events/:id` | one event, or 404 if no match |
+| Method | Path              | Body                            | Returns                    |
+| ------ | ----------------- | ------------------------------- | -------------------------- |
+| GET    | `/health`         |                                 | `{ "status": "ok" }`       |
+| GET    | `/api/events`     |                                 | all events                 |
+| GET    | `/api/events/:id` |                                 | one event, or 404          |
+| POST   | `/api/events`     | `title`, `startsAt`, `capacity` | 201 and the created event  |
+| PUT    | `/api/events/:id` | `title`, `startsAt`, `capacity` | the replaced event, or 404 |
+| PATCH  | `/api/events/:id` | any of those fields             | the updated event, or 404  |
+| DELETE | `/api/events/:id` |                                 | 204 with no body, or 404   |

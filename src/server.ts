@@ -1,57 +1,30 @@
-import { createServer, type ServerResponse } from "node:http";
-
-type MarqueeEvent = {
-  id: number;
-  title: string;
-  startsAt: string; // a date as text, like "2027-03-14T19:00:00Z"
-  capacity: number; // how many seats
-};
-
-const events: MarqueeEvent[] = [
-  {
-    id: 1,
-    title: "Jazz Night",
-    startsAt: "2027-03-14T19:00:00Z",
-    capacity: 120,
-  },
-  {
-    id: 2,
-    title: "Tech Meetup",
-    startsAt: "2027-04-02T17:30:00Z",
-    capacity: 60,
-  },
-];
+import express from "express";
+import { createInMemoryEventsRepository } from "./events/events.repository.js";
+import { createEventsService } from "./events/events.service.js";
+import { createEventsController } from "./events/events.controller.js";
+import { createEventsRouter } from "./events/events.routes.js";
+import { requestTiming } from "./middleware/request-timing.js";
+import { notFound } from "./middleware/not-found.js";
 
 const PORT = 3000;
 
-function sendJson(res: ServerResponse, status: number, body: unknown) {
-  res.writeHead(status, { "Content-Type": "application/json" });
-  res.end(JSON.stringify(body));
-}
+const app = express();
 
-const server = createServer((req, res) => {
-  if (req.method === "GET" && req.url === "/health") {
-    return sendJson(res, 200, { status: "ok" });
-  }
+const repository = createInMemoryEventsRepository();
+const service = createEventsService(repository);
+const controller = createEventsController(service);
 
-  if (req.method === "GET" && req.url === "/events") {
-    return sendJson(res, 200, events);
-  }
+app.use(requestTiming);
+app.use(express.json({ limit: "100kb" }));
 
-  if (req.method === "GET" && req.url?.startsWith("/events/")) {
-    const id = Number(req.url.slice("/events/".length));
-    const event = events.find((e) => e.id === id);
-
-    if (!event) {
-      return sendJson(res, 404, { error: "Event not found" });
-    }
-
-    return sendJson(res, 200, event);
-  }
-
-  return sendJson(res, 404, { error: "Not found" });
+app.get("/health", (req, res) => {
+  res.json({ status: "ok" });
 });
 
-server.listen(PORT, () => {
+app.use("/api/events", createEventsRouter(controller));
+
+app.use(notFound);
+
+app.listen(PORT, () => {
   console.log(`Listening on http://localhost:${PORT}`);
 });
