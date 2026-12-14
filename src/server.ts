@@ -1,8 +1,8 @@
 import express from "express";
-import { createInMemoryEventsRepository } from "./events/events.repository.js";
-import { createEventsService } from "./events/events.service.js";
-import { createEventsController } from "./events/events.controller.js";
-import { createEventsRouter } from "./events/events.routes.js";
+import { createInMemoryEventsRepository } from "./modules/events/events.repository.js";
+import { createEventsService } from "./modules/events/events.service.js";
+import { createEventsController } from "./modules/events/events.controller.js";
+import { createEventsRouter } from "./modules/events/events.routes.js";
 import { requestTiming } from "./middleware/request-timing.js";
 import { notFound } from "./middleware/not-found.js";
 
