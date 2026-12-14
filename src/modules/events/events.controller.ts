@@ -1,5 +1,10 @@
 import type { Request, Response } from "express";
-import { EventsService } from "./events.service.js";
+import type { EventsService } from "./events.service.js";
+import type {
+  UpdateEventInput,
+  CreateEventInput,
+  EventIdParams,
+} from "./events.schemas.js";
 
 export function createEventsController(service: EventsService) {
   return {
@@ -9,7 +14,7 @@ export function createEventsController(service: EventsService) {
     },
 
     async getById(req: Request, res: Response) {
-      const id = Number(req.params.id);
+      const { id }: EventIdParams = res.locals.params;
       const event = await service.getEvent(id);
 
       if (!event) {
@@ -20,13 +25,16 @@ export function createEventsController(service: EventsService) {
     },
 
     async create(req: Request, res: Response) {
-      const event = await service.createEvent(req.body);
+      const data: CreateEventInput = res.locals.body;
+      const event = await service.createEvent(data);
+
       res.status(201).json(event);
     },
 
     async replace(req: Request, res: Response) {
-      const id = Number(req.params.id);
-      const event = await service.replaceEvent(id, req.body);
+      const { id }: EventIdParams = res.locals.params;
+      const data: CreateEventInput = res.locals.body;
+      const event = await service.replaceEvent(id, data);
 
       if (!event) {
         return res.status(404).json({ error: "Event not found" });
@@ -36,8 +44,9 @@ export function createEventsController(service: EventsService) {
     },
 
     async update(req: Request, res: Response) {
-      const id = Number(req.params.id);
-      const event = await service.updateEvent(id, req.body);
+      const { id }: EventIdParams = res.locals.params;
+      const data: UpdateEventInput = res.locals.body;
+      const event = await service.updateEvent(id, data);
 
       if (!event) {
         return res.status(404).json({ error: "Event not found" });
@@ -47,7 +56,7 @@ export function createEventsController(service: EventsService) {
     },
 
     async remove(req: Request, res: Response) {
-      const id = Number(req.params.id);
+      const { id }: EventIdParams = res.locals.params;
       const removed = await service.deleteEvent(id);
 
       if (!removed) {

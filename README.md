@@ -13,6 +13,7 @@ Marquee is an event-ticketing API.
 
 ```bash
 npm install
+cp .env.example .env
 npm run dev
 ```
 
@@ -29,3 +30,5 @@ The server listens on http://localhost:3000.
 | PUT    | `/api/events/:id` | `title`, `startsAt`, `capacity` | the replaced event, or 404 |
 | PATCH  | `/api/events/:id` | any of those fields             | the updated event, or 404  |
 | DELETE | `/api/events/:id` |                                 | 204 with no body, or 404   |
+
+Invalid input gets 400 with a list of problems, and a POST, PUT or PATCH whose body isn't JSON gets 415.

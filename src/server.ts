@@ -5,8 +5,7 @@ import { createEventsController } from "./modules/events/events.controller.js";
 import { createEventsRouter } from "./modules/events/events.routes.js";
 import { requestTiming } from "./middleware/request-timing.js";
 import { notFound } from "./middleware/not-found.js";
-
-const PORT = 3000;
+import { env } from "./config/env.js";
 
 const app = express();
 
@@ -25,6 +24,6 @@ app.use("/api/events", createEventsRouter(controller));
 
 app.use(notFound);
 
-app.listen(PORT, () => {
-  console.log(`Listening on http://localhost:${PORT}`);
+app.listen(env.PORT, () => {
+  console.log(`Listening on http://localhost:${env.PORT}`);
 });

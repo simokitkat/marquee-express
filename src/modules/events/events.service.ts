@@ -1,5 +1,4 @@
-import { EventsRepository, NewEvent } from "./events.repository.js";
-
+import type { EventsRepository, NewEvent } from "./events.repository.js";
 export function createEventsService(repository: EventsRepository) {
   return {
     listEvents() {
